@@ -6,7 +6,7 @@
   "redirects": [
     {
       "source": "/discord",
-      "destination": "https://discord.gg/aG2ByWDHfG",
+      "destination": "https://discord.gg/EQbCAFVbD8",
       "permanent": false
     }
   ],
@@ -47,6 +47,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/api/stats",
+      "destination": "https://vres-studio.vercel.app/api/watch?public=1"
+    },
     {
       "source": "/miras",
       "destination": "/index.html"

@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, ty
 
 import { useLang } from "../lang";
 import { DISCORD_URL, RELEASES_URL, useRelease } from "../release";
+import { useCountUp, useLiveStats } from "../stats";
 import { useScene } from "../scene-state";
 import { ScenePicker } from "./ScenePicker";
 import { DiscordIcon } from "./ui";
@@ -17,8 +18,12 @@ const clamp = (value: number) => Math.min(MAX, Math.max(MIN, value));
  * un divisor que se arrastra. Hasta que lo tocas, se mueve solo.
  */
 export function Hero() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const release = useRelease();
+  const stats = useLiveStats();
+  const downloads = useCountUp(stats?.downloads ?? null);
+  const members = useCountUp(stats?.members ?? null);
+  const fmt = (n: number) => n.toLocaleString(lang === "en" ? "en-US" : lang === "pt" ? "pt-BR" : "es-AR");
   const { scene } = useScene();
   const section = useRef<HTMLElement>(null);
   const [touched, setTouched] = useState(false);
@@ -191,6 +196,36 @@ export function Hero() {
             <span className="font-display text-sm font-black tracking-wider uppercase">{t.hero.discord}</span>
           </a>
         </div>
+        {downloads !== null || members !== null ? (
+          <div
+            className="pointer-events-auto mt-6 inline-flex flex-wrap items-center gap-x-5 gap-y-2 self-start border border-white/15 bg-black/60 px-4 py-2.5 backdrop-blur"
+            aria-live="polite"
+          >
+            <span className="flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[0.25em] text-lime uppercase">
+              <span aria-hidden className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-lime opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-lime" />
+              </span>
+              {t.hero.stats.live}
+            </span>
+            {downloads !== null ? (
+              <span className="text-sm text-white/80">
+                <span className="font-display text-lg font-black text-white tabular-nums">{fmt(downloads)}</span> {t.hero.stats.downloads}
+              </span>
+            ) : null}
+            {members !== null ? (
+              <a
+                href={DISCORD_URL}
+                target="_blank"
+                rel="noreferrer"
+                className="text-sm text-white/80 transition hover:text-lime"
+              >
+                <span className="font-display text-lg font-black text-white tabular-nums">{fmt(members)}</span> {t.hero.stats.members}
+                {stats?.online ? <span className="text-white/50"> · {fmt(stats.online)} {t.hero.stats.online}</span> : null}
+              </a>
+            ) : null}
+          </div>
+        ) : null}
         <p className="mt-4 text-xs text-white/55">
           {t.hero.meta} ·{" "}
           <a

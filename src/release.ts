@@ -4,7 +4,7 @@ export const REPO_URL = "https://github.com/Gxnza48/VRes";
 export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const CHANGELOG_URL = `${REPO_URL}/blob/main/CHANGELOG.md`;
 export const ANTICHEAT_URL = `${REPO_URL}/blob/main/docs/ANTI-CHEAT.md`;
-export const DISCORD_URL = "https://discord.gg/aG2ByWDHfG";
+export const DISCORD_URL = "https://discord.gg/EQbCAFVbD8";
 
 export interface Release {
   version: string;
