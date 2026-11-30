@@ -1,9 +1,9 @@
 import { Magnetic, Marquee } from "@vizzele/react";
-import { ArrowRight, ChevronsLeftRight, Download } from "lucide-react";
+import { ArrowRight, ChevronsLeftRight, Download, ShoppingCart } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 
 import { useLang } from "../lang";
-import { DISCORD_URL, RELEASES_URL, useRelease } from "../release";
+import { BUY_URL, DISCORD_URL, RELEASES_URL, useRelease } from "../release";
 import { useCountUp, useLiveStats } from "../stats";
 import { useScene } from "../scene-state";
 import { ScenePicker } from "./ScenePicker";
@@ -169,13 +169,22 @@ export function Hero() {
         <div className="pointer-events-auto mt-8 flex flex-col gap-3 sm:flex-row">
           <Magnetic
             as="a"
-            href={release?.url ?? RELEASES_URL}
+            href={BUY_URL}
+            target="_blank"
+            rel="noreferrer"
             strength={0.25}
             radius={40}
             style={{ display: "flex" }}
             className="cut group items-center justify-center gap-3 bg-lime px-7 py-4 text-ink shadow-[0_0_40px_rgb(158_250_18/0.35)] transition-[filter] hover:brightness-110"
           >
-            <Download className="size-5 transition group-hover:translate-y-0.5" aria-hidden />
+            <ShoppingCart className="size-5" aria-hidden />
+            <span className="font-display text-sm font-black tracking-wider uppercase">{t.hero.buy}</span>
+          </Magnetic>
+          <a
+            href={release?.url ?? RELEASES_URL}
+            className="cut group inline-flex items-center justify-center gap-3 border border-lime/50 bg-black/50 px-7 py-4 text-white backdrop-blur transition hover:bg-lime/15"
+          >
+            <Download className="size-5 text-lime transition group-hover:translate-y-0.5" aria-hidden />
             <span className="flex flex-col items-start leading-tight">
               <span className="font-display text-sm font-black tracking-wider uppercase">{t.hero.download}</span>
               {release && (
@@ -185,7 +194,7 @@ export function Hero() {
                 </span>
               )}
             </span>
-          </Magnetic>
+          </a>
           <a
             href={DISCORD_URL}
             target="_blank"
@@ -196,6 +205,7 @@ export function Hero() {
             <span className="font-display text-sm font-black tracking-wider uppercase">{t.hero.discord}</span>
           </a>
         </div>
+        <p className="mt-3 text-sm text-white/70">{t.hero.buyNote}</p>
         {downloads !== null || members !== null ? (
           <div
             className="pointer-events-auto mt-6 inline-flex flex-wrap items-center gap-x-5 gap-y-2 self-start border border-white/15 bg-black/60 px-4 py-2.5 backdrop-blur"

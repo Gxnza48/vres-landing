@@ -5,6 +5,10 @@ export const RELEASES_URL = `${REPO_URL}/releases/latest`;
 export const CHANGELOG_URL = `${REPO_URL}/blob/main/CHANGELOG.md`;
 export const ANTICHEAT_URL = `${REPO_URL}/blob/main/docs/ANTI-CHEAT.md`;
 export const DISCORD_URL = "https://discord.gg/EQbCAFVbD8";
+/** Compra de la licencia (Whop). */
+export const BUY_URL = "https://whop.com/vres-742c/vres-lifetime/";
+/** Página para liberar la key de una PC. */
+export const RELEASE_PC_URL = "https://vres-license.vres-license.workers.dev/release";
 
 export interface Release {
   version: string;

@@ -10,7 +10,7 @@ export const LANGS: { id: Lang; label: string }[] = [
 
 const es = {
   meta: {
-    title: "VRes — Ajustes de pantalla para gaming, gratis y de código abierto",
+    title: "VRes — Ajustes de pantalla para gaming · 2 USD de por vida",
   },
   nav: {
     potato: "Potato",
@@ -23,15 +23,17 @@ const es = {
     language: "Idioma",
   },
   hero: {
-    badge: "Gratis · Código abierto · Sin cuenta",
+    badge: "2 USD de por vida · Sin suscripción",
     title1: "Tu monitor,",
     title2: "desbloqueado.",
     subtitle:
       "Colores que pegan, crosshair propio, resolución estirada y gráficos Potato para ROB RUN. Una app liviana para Windows, sin suscripciones y sin telemetría.",
-    potatoPill: "Nuevo: gráficos Potato en ROB RUN",
+    potatoPill: "Nuevo: Potato en Fortnite y FiveM",
     download: "Descargar para Windows",
     discord: "Unirme al Discord",
-    meta: "Windows 10 y 11 · 64 bits · GPL-3.0",
+    meta: "Windows 10 y 11 · 64 bits · Pago único",
+    buy: "Comprar · 2 USD",
+    buyNote: "Un solo pago, para siempre. ¿Ya usabas VRes? Sigue gratis para ti.",
     virustotal: "Revísalo en VirusTotal",
     stats: { downloads: "descargas", members: "en Discord", online: "conectados", live: "En vivo" },
     version: "Versión {v}",
@@ -39,7 +41,7 @@ const es = {
     after: "Con VRes",
     drag: "Arrastra para comparar",
     scene: "Elige tu juego",
-    ticker: ["Saturación 300 %", "Vibrance NVIDIA · AMD", "Potato NVIDIA", "Resolución estirada", "Crosshair", "Perfiles por juego", "Gratis", "Sin cuenta", "Código abierto"],
+    ticker: ["Saturación 300 %", "Vibrance NVIDIA · AMD", "Potato NVIDIA", "Resolución estirada", "Crosshair", "Perfiles por juego", "2 USD de por vida", "Sin suscripción", "Potato Fortnite · FiveM"],
   },
   potato: {
     eyebrow: "Nuevo · Solo NVIDIA",
@@ -100,10 +102,10 @@ const es = {
     title: "Sin letra chica",
     subtitle: "VRes cambia cómo Windows muestra la imagen. Nunca toca el juego.",
     points: [
-      { title: "Gratis", text: "Sin pagos, sin suscripciones y sin publicidad." },
-      { title: "Sin cuenta", text: "Lo instalas y lo usas. Tus ajustes se quedan en tu PC." },
-      { title: "Sin telemetría", text: "Solo busca actualizaciones en GitHub, y se puede apagar." },
-      { title: "Código abierto", text: "GPL-3.0. Cada instalador se compila en GitHub, a la vista de todos." },
+      { title: "2 USD, una sola vez", text: "Pago único y de por vida: sin suscripciones ni publicidad. Si ya usabas VRes, sigue gratis." },
+      { title: "Tus ajustes, en tu PC", text: "La licencia queda atada a tu PC. Tus ajustes nunca salen de tu computadora." },
+      { title: "Sin telemetría", text: "Solo se conecta para buscar actualizaciones y para validar tu licencia una vez por semana. No envía tus datos." },
+      { title: "Instaladores verificables", text: "Cada versión publica su SHA-256 y se puede revisar en VirusTotal." },
       { title: "No toca el juego", text: "Sin inyectar código, sin leer su memoria y sin drivers propios." },
       {
         title: "Todo vuelve al cerrar",
@@ -134,8 +136,12 @@ const es = {
         a: "Puede pasar. VRes no toca el juego, pero los editores juzgan por el efecto y no por el método, y ningún anti-cheat publica qué permite. Hubo sanciones mientras VRes estaba abierto, una de ellas en ROB RUN con el Potato activo. Revisa las reglas de lo que juegas y úsalo bajo tu propio riesgo.",
       },
       {
-        q: "¿Por qué el Potato es solo para NVIDIA y ROB RUN?",
-        a: "Porque cambia el «LOD bias» de las texturas en el perfil de ROB RUN del driver de NVIDIA, algo que funciona en juegos DirectX 11 como ROB RUN. En portátiles con dos placas, el juego tiene que correr en la NVIDIA. Después de activarlo, reinicia el juego.",
+        q: "¿Cuánto cuesta y cómo se activa?",
+        a: "2 USD, un solo pago y para siempre. Lo compras en Whop, recibes tu key y la pegas en VRes: queda activada en tu PC. Si cambias de PC, la liberas desde la página «Cambiar de PC». Si ya usabas VRes antes, tu licencia es gratis de por vida y se activa sola.",
+      },
+      {
+        q: "¿Por qué el Potato es solo para NVIDIA?",
+        a: "Porque cambia el «LOD bias» de las texturas en el perfil del juego del driver de NVIDIA, algo que funciona en juegos DirectX 11: ROB RUN, FiveM y Fortnite en DirectX 11 o modo Rendimiento. En portátiles con dos placas, el juego tiene que correr en la NVIDIA. Después de activarlo, reinicia el juego.",
       },
       {
         q: "¿Funciona en pantalla completa exclusiva?",
@@ -149,7 +155,8 @@ const es = {
   },
   cta: {
     title: "Pruébalo en tu PC",
-    text: "Gratis, sin cuenta y sin telemetría. Si algo falla o tienes una idea, el Discord está abierto.",
+    text: "2 USD de por vida, sin suscripción y sin telemetría. Si algo falla o tienes una idea, el Discord está abierto.",
+    buy: "Comprar · 2 USD",
     download: "Descargar para Windows",
     discord: "Unirme al Discord",
   },
@@ -160,12 +167,12 @@ const es = {
     cta: "Unirme al Discord",
   },
   footer: {
-    tagline: "Ajustes de pantalla para gaming. Gratis, local y de código abierto.",
+    tagline: "Ajustes de pantalla para gaming. Un solo pago, para siempre.",
     releases: "Versiones",
     changelog: "Novedades",
     github: "GitHub",
     discord: "Discord",
-    license: "Software libre bajo GPL-3.0.",
+    license: "Las versiones hasta la 0.12.1 son software libre (GPL-3.0).",
     disclaimer:
       "Proyecto independiente, sin afiliación con fabricantes de placas de video, editores de juegos ni anti-cheats. Las marcas, logos y capturas de juegos son de sus dueños y se usan solo para identificarlos.",
   },
@@ -175,7 +182,7 @@ export type Copy = typeof es;
 
 const en: Copy = {
   meta: {
-    title: "VRes — Display tweaks for gaming, free and open source",
+    title: "VRes — Display tweaks for gaming · 2 USD lifetime",
   },
   nav: {
     potato: "Potato",
@@ -188,15 +195,17 @@ const en: Copy = {
     language: "Language",
   },
   hero: {
-    badge: "Free · Open source · No account",
+    badge: "2 USD lifetime · No subscription",
     title1: "Your monitor,",
     title2: "unlocked.",
     subtitle:
       "Colors that pop, your own crosshair, stretched resolution and Potato graphics for ROB RUN. One lightweight Windows app, with no subscriptions and no telemetry.",
-    potatoPill: "New: Potato graphics in ROB RUN",
+    potatoPill: "New: Potato in Fortnite and FiveM",
     download: "Download for Windows",
     discord: "Join the Discord",
-    meta: "Windows 10 and 11 · 64-bit · GPL-3.0",
+    meta: "Windows 10 and 11 · 64-bit · One-time payment",
+    buy: "Buy · 2 USD",
+    buyNote: "One payment, forever. Already used VRes? It stays free for you.",
     virustotal: "Check it on VirusTotal",
     stats: { downloads: "downloads", members: "on Discord", online: "online", live: "Live" },
     version: "Version {v}",
@@ -204,7 +213,7 @@ const en: Copy = {
     after: "With VRes",
     drag: "Drag to compare",
     scene: "Pick your game",
-    ticker: ["Saturation 300%", "Vibrance NVIDIA · AMD", "NVIDIA Potato", "Stretched resolution", "Crosshair", "Per-game profiles", "Free", "No account", "Open source"],
+    ticker: ["Saturation 300%", "Vibrance NVIDIA · AMD", "NVIDIA Potato", "Stretched resolution", "Crosshair", "Per-game profiles", "2 USD lifetime", "No subscription", "Potato Fortnite · FiveM"],
   },
   potato: {
     eyebrow: "New · NVIDIA only",
@@ -265,10 +274,10 @@ const en: Copy = {
     title: "No fine print",
     subtitle: "VRes changes how Windows displays the image. It never touches the game.",
     points: [
-      { title: "Free", text: "No payments, no subscriptions and no ads." },
-      { title: "No account", text: "Install it and use it. Your settings stay on your PC." },
-      { title: "No telemetry", text: "It only checks GitHub for updates, and you can turn that off." },
-      { title: "Open source", text: "GPL-3.0. Every installer is built on GitHub, in plain sight." },
+      { title: "2 USD, once", text: "One-time lifetime payment: no subscriptions and no ads. If you already used VRes, it stays free." },
+      { title: "Your settings, on your PC", text: "Your license is tied to your PC. Your settings never leave your computer." },
+      { title: "No telemetry", text: "It only connects to check for updates and to validate your license once a week. It doesn't send your data." },
+      { title: "Verifiable installers", text: "Every release publishes its SHA-256 and you can check it on VirusTotal." },
       { title: "Never touches the game", text: "No code injection, no memory reading and no drivers of its own." },
       {
         title: "Everything reverts on close",
@@ -299,8 +308,12 @@ const en: Copy = {
         a: "It can happen. VRes doesn't touch the game, but publishers judge by effect, not method, and no anti-cheat publishes what it allows. There have been sanctions while VRes was open, one of them in ROB RUN with Potato on. Check the rules of what you play and use it at your own risk.",
       },
       {
-        q: "Why is Potato only for NVIDIA and ROB RUN?",
-        a: "Because it changes the texture “LOD bias” in ROB RUN's NVIDIA driver profile, which works in DirectX 11 games like ROB RUN. On laptops with two GPUs, the game has to run on the NVIDIA one. After turning it on, restart the game.",
+        q: "How much is it and how do I activate it?",
+        a: "2 USD, one payment, forever. Buy it on Whop, get your key and paste it in VRes: it's activated on your PC. If you change PCs, release it on the «Change PC» page. If you already used VRes, your license is free for life and activates by itself.",
+      },
+      {
+        q: "Why is Potato only for NVIDIA?",
+        a: "Because it changes the texture “LOD bias” in the game's NVIDIA driver profile, which works in DirectX 11 games: ROB RUN, FiveM and Fortnite on DirectX 11 or Performance mode. On laptops with two GPUs, the game has to run on the NVIDIA one. After turning it on, restart the game.",
       },
       {
         q: "Does it work in exclusive fullscreen?",
@@ -314,7 +327,8 @@ const en: Copy = {
   },
   cta: {
     title: "Try it on your PC",
-    text: "Free, no account and no telemetry. If something breaks or you have an idea, the Discord is open.",
+    text: "2 USD lifetime, no subscription and no telemetry. If something breaks or you have an idea, the Discord is open.",
+    buy: "Buy · 2 USD",
     download: "Download for Windows",
     discord: "Join the Discord",
   },
@@ -325,12 +339,12 @@ const en: Copy = {
     cta: "Join the Discord",
   },
   footer: {
-    tagline: "Display tweaks for gaming. Free, local and open source.",
+    tagline: "Display tweaks for gaming. One payment, forever.",
     releases: "Releases",
     changelog: "Changelog",
     github: "GitHub",
     discord: "Discord",
-    license: "Free software under GPL-3.0.",
+    license: "Versions up to 0.12.1 are free software (GPL-3.0).",
     disclaimer:
       "Independent project, not affiliated with graphics card makers, game publishers or anti-cheats. Trademarks, logos and game screenshots belong to their owners and are used only to identify them.",
   },
@@ -338,7 +352,7 @@ const en: Copy = {
 
 const pt: Copy = {
   meta: {
-    title: "VRes — Ajustes de tela para games, grátis e de código aberto",
+    title: "VRes — Ajustes de tela para games · 2 USD vitalício",
   },
   nav: {
     potato: "Potato",
@@ -351,15 +365,17 @@ const pt: Copy = {
     language: "Idioma",
   },
   hero: {
-    badge: "Grátis · Código aberto · Sem conta",
+    badge: "2 USD vitalício · Sem assinatura",
     title1: "Seu monitor,",
     title2: "desbloqueado.",
     subtitle:
       "Cores que chamam atenção, crosshair próprio, resolução esticada e gráficos Potato para ROB RUN. Um app leve para Windows, sem assinaturas e sem telemetria.",
-    potatoPill: "Novo: gráficos Potato no ROB RUN",
+    potatoPill: "Novo: Potato no Fortnite e no FiveM",
     download: "Baixar para Windows",
     discord: "Entrar no Discord",
-    meta: "Windows 10 e 11 · 64 bits · GPL-3.0",
+    meta: "Windows 10 e 11 · 64 bits · Pagamento único",
+    buy: "Comprar · 2 USD",
+    buyNote: "Um único pagamento, para sempre. Já usava o VRes? Continua grátis para você.",
     virustotal: "Confira no VirusTotal",
     stats: { downloads: "downloads", members: "no Discord", online: "online", live: "Ao vivo" },
     version: "Versão {v}",
@@ -367,7 +383,7 @@ const pt: Copy = {
     after: "Com VRes",
     drag: "Arraste para comparar",
     scene: "Escolha seu jogo",
-    ticker: ["Saturação 300%", "Vibrance NVIDIA · AMD", "Potato NVIDIA", "Resolução esticada", "Crosshair", "Perfis por jogo", "Grátis", "Sem conta", "Código aberto"],
+    ticker: ["Saturação 300%", "Vibrance NVIDIA · AMD", "Potato NVIDIA", "Resolução esticada", "Crosshair", "Perfis por jogo", "2 USD vitalício", "Sem assinatura", "Potato Fortnite · FiveM"],
   },
   potato: {
     eyebrow: "Novo · Só NVIDIA",
@@ -428,10 +444,10 @@ const pt: Copy = {
     title: "Sem letras miúdas",
     subtitle: "O VRes muda como o Windows mostra a imagem. Nunca mexe no jogo.",
     points: [
-      { title: "Grátis", text: "Sem pagamentos, sem assinaturas e sem anúncios." },
-      { title: "Sem conta", text: "Instale e use. Seus ajustes ficam no seu PC." },
-      { title: "Sem telemetria", text: "Só procura atualizações no GitHub, e dá para desligar." },
-      { title: "Código aberto", text: "GPL-3.0. Cada instalador é compilado no GitHub, à vista de todos." },
+      { title: "2 USD, uma vez", text: "Pagamento único e vitalício: sem assinaturas nem anúncios. Se você já usava o VRes, continua grátis." },
+      { title: "Seus ajustes, no seu PC", text: "A licença fica ligada ao seu PC. Seus ajustes nunca saem do seu computador." },
+      { title: "Sem telemetria", text: "Só se conecta para buscar atualizações e validar sua licença uma vez por semana. Não envia seus dados." },
+      { title: "Instaladores verificáveis", text: "Cada versão publica seu SHA-256 e pode ser conferida no VirusTotal." },
       { title: "Não mexe no jogo", text: "Sem injetar código, sem ler a memória e sem drivers próprios." },
       {
         title: "Tudo volta ao fechar",
@@ -462,8 +478,12 @@ const pt: Copy = {
         a: "Pode acontecer. O VRes não mexe no jogo, mas as publicadoras julgam pelo efeito, não pelo método, e nenhum anti-cheat publica o que permite. Houve punições com o VRes aberto, uma delas no ROB RUN com o Potato ativado. Confira as regras do que você joga e use por sua conta e risco.",
       },
       {
-        q: "Por que o Potato é só para NVIDIA e ROB RUN?",
-        a: "Porque ele muda o “LOD bias” das texturas no perfil do ROB RUN no driver da NVIDIA, o que funciona em jogos DirectX 11 como o ROB RUN. Em notebooks com duas placas, o jogo precisa rodar na NVIDIA. Depois de ativar, reinicie o jogo.",
+        q: "Quanto custa e como ativo?",
+        a: "2 USD, um único pagamento, para sempre. Compre no Whop, receba sua key e cole no VRes: fica ativado no seu PC. Se trocar de PC, libere na página «Trocar de PC». Se você já usava o VRes, sua licença é grátis para sempre e se ativa sozinha.",
+      },
+      {
+        q: "Por que o Potato é só para NVIDIA?",
+        a: "Porque ele muda o “LOD bias” das texturas no perfil do jogo no driver da NVIDIA, o que funciona em jogos DirectX 11: ROB RUN, FiveM e Fortnite em DirectX 11 ou modo Desempenho. Em notebooks com duas placas, o jogo precisa rodar na NVIDIA. Depois de ativar, reinicie o jogo.",
       },
       {
         q: "Funciona em tela cheia exclusiva?",
@@ -477,7 +497,8 @@ const pt: Copy = {
   },
   cta: {
     title: "Teste no seu PC",
-    text: "Grátis, sem conta e sem telemetria. Se algo der errado ou você tiver uma ideia, o Discord está aberto.",
+    text: "2 USD vitalício, sem assinatura e sem telemetria. Se algo der errado ou você tiver uma ideia, o Discord está aberto.",
+    buy: "Comprar · 2 USD",
     download: "Baixar para Windows",
     discord: "Entrar no Discord",
   },
@@ -488,12 +509,12 @@ const pt: Copy = {
     cta: "Entrar no Discord",
   },
   footer: {
-    tagline: "Ajustes de tela para games. Grátis, local e de código aberto.",
+    tagline: "Ajustes de tela para games. Um único pagamento, para sempre.",
     releases: "Versões",
     changelog: "Novidades",
     github: "GitHub",
     discord: "Discord",
-    license: "Software livre sob GPL-3.0.",
+    license: "As versões até a 0.12.1 são software livre (GPL-3.0).",
     disclaimer:
       "Projeto independente, sem afiliação com fabricantes de placas de vídeo, publicadoras de jogos nem anti-cheats. As marcas, logos e capturas de jogos pertencem aos seus donos e são usados só para identificá-los.",
   },

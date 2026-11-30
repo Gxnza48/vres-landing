@@ -1,8 +1,8 @@
 import { Magnetic } from "@vizzele/react";
-import { Download, Plus } from "lucide-react";
+import { Download, Plus, ShoppingCart } from "lucide-react";
 
 import { useLang } from "../lang";
-import { DISCORD_URL, RELEASES_URL, useRelease } from "../release";
+import { BUY_URL, DISCORD_URL, RELEASES_URL, useRelease } from "../release";
 import { DiscordIcon, Reveal, SectionHeader } from "./ui";
 
 /** Preguntas frecuentes (acordeón nativo) y la llamada final a descargar. */
@@ -42,13 +42,22 @@ export function Faq() {
             <div className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center">
               <Magnetic
                 as="a"
-                href={release?.url ?? RELEASES_URL}
+                href={BUY_URL}
+                target="_blank"
+                rel="noreferrer"
                 strength={0.25}
                 radius={40}
                 style={{ display: "flex" }}
                 className="cut items-center justify-center gap-3 bg-lime px-7 py-4 text-ink shadow-[0_0_40px_rgb(158_250_18/0.3)] transition-[filter] hover:brightness-110"
               >
-                <Download className="size-5" aria-hidden />
+                <ShoppingCart className="size-5" aria-hidden />
+                <span className="font-display text-sm font-black tracking-wider uppercase">{t.cta.buy}</span>
+              </Magnetic>
+              <a
+                href={release?.url ?? RELEASES_URL}
+                className="cut inline-flex items-center justify-center gap-3 border border-lime/50 bg-white/5 px-7 py-4 text-white transition hover:bg-lime/15"
+              >
+                <Download className="size-5 text-lime" aria-hidden />
                 <span className="flex flex-col items-start leading-tight">
                   <span className="font-display text-sm font-black tracking-wider uppercase">{t.cta.download}</span>
                   {release && (
@@ -58,7 +67,7 @@ export function Faq() {
                     </span>
                   )}
                 </span>
-              </Magnetic>
+              </a>
               <a
                 href={DISCORD_URL}
                 target="_blank"
