@@ -3,7 +3,7 @@ import { ArrowRight, ChevronsLeftRight, Download, ShoppingCart } from "lucide-re
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 
 import { useLang } from "../lang";
-import { BUY_URL, DISCORD_URL, RELEASES_URL, useRelease } from "../release";
+import { BUY_URL, DISCORD_URL, useRelease } from "../release";
 import { useCountUp, useLiveStats } from "../stats";
 import { useScene } from "../scene-state";
 import { ScenePicker } from "./ScenePicker";
@@ -179,7 +179,7 @@ export function Hero() {
             <span className="font-display text-sm font-black tracking-wider uppercase">{t.hero.buy}</span>
           </Magnetic>
           <a
-            href={release?.url ?? RELEASES_URL}
+            href={release?.url ?? BUY_URL}
             className="cut group inline-flex items-center justify-center gap-3 border border-lime/50 bg-black/50 px-7 py-4 text-white backdrop-blur transition hover:bg-lime/15"
           >
             <Download className="size-5 text-lime transition group-hover:translate-y-0.5" aria-hidden />

@@ -2,7 +2,7 @@ import { CompareSlider } from "@vizzele/react";
 import { Download, Gauge, TriangleAlert } from "lucide-react";
 
 import { useLang } from "../lang";
-import { RELEASES_URL, useRelease } from "../release";
+import { BUY_URL, useRelease } from "../release";
 import { Reveal } from "./ui";
 
 /** Esquinas de visor alrededor de una captura. */
@@ -131,7 +131,7 @@ export function Potato() {
           </div>
 
           <a
-            href={release?.url ?? RELEASES_URL}
+            href={release?.url ?? BUY_URL}
             className="cut mt-8 inline-flex items-center gap-3 bg-lime px-6 py-3.5 font-display text-sm font-black tracking-wider text-ink uppercase transition hover:brightness-110"
           >
             <Download className="size-4" aria-hidden />

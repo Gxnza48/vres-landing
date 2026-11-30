@@ -4,7 +4,7 @@ import { Check, Copy, Download, KeyRound, Loader2, ShieldCheck, Sparkles } from 
 import { useEffect, useMemo, useState } from "react";
 
 import { useLang } from "../lang";
-import { RELEASE_PC_URL, RELEASES_URL, useRelease } from "../release";
+import { BUY_URL, RELEASE_PC_URL, useRelease } from "../release";
 import { DiscordIcon } from "./ui";
 
 /** Plan de 2 USD de por vida (Whop). */
@@ -187,7 +187,7 @@ function KeyPanel({ purchase, t }: { purchase: Purchase; t: (typeof TEXT)[keyof 
       </ol>
       <div className="flex flex-col gap-3 sm:flex-row">
         <a
-          href={release?.url ?? RELEASES_URL}
+          href={release?.url ?? BUY_URL}
           className="cut inline-flex items-center justify-center gap-3 bg-lime px-6 py-3.5 font-display text-sm font-black tracking-wider text-ink uppercase"
         >
           <Download className="size-4" aria-hidden /> {t.download}

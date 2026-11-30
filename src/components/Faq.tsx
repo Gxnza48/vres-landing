@@ -2,7 +2,7 @@ import { Magnetic } from "@vizzele/react";
 import { Download, Plus, ShoppingCart } from "lucide-react";
 
 import { useLang } from "../lang";
-import { BUY_URL, DISCORD_URL, RELEASES_URL, useRelease } from "../release";
+import { BUY_URL, DISCORD_URL, useRelease } from "../release";
 import { DiscordIcon, Reveal, SectionHeader } from "./ui";
 
 /** Preguntas frecuentes (acordeón nativo) y la llamada final a descargar. */
@@ -52,7 +52,7 @@ export function Faq() {
                 <span className="font-display text-sm font-black tracking-wider uppercase">{t.cta.buy}</span>
               </Magnetic>
               <a
-                href={release?.url ?? RELEASES_URL}
+                href={release?.url ?? BUY_URL}
                 className="cut inline-flex items-center justify-center gap-3 border border-lime/50 bg-white/5 px-7 py-4 text-white transition hover:bg-lime/15"
               >
                 <Download className="size-5 text-lime" aria-hidden />

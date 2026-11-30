@@ -42,6 +42,9 @@ function load(): Promise<Release | null> {
     .then((response) => (response.ok ? (response.json() as Promise<GitHubRelease>) : null))
     .then((release) => {
       if (!release) return null;
+      // Antes de la 0.13.0 VRes era gratis: nunca se ofrecen esos instaladores.
+      const [major = 0, minor = 0] = release.tag_name.replace(/^v/, "").split(".").map(Number);
+      if (major === 0 && minor < 13) return null;
       const installer = release.assets.find((asset) => asset.name.endsWith("_x64-setup.exe"));
       return {
         version: release.tag_name.replace(/^v/, ""),

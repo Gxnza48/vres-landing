@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import type { Lang } from "../copy";
 import { CROSSHAIRS, type CrosshairItem } from "../crosshairs-data";
 import { useLang } from "../lang";
-import { DISCORD_URL, RELEASES_URL, useRelease } from "../release";
+import { BUY_URL, DISCORD_URL, useRelease } from "../release";
 import { CrosshairPreview } from "./CrosshairPreview";
 import { DiscordIcon, Reveal } from "./ui";
 
@@ -216,7 +216,7 @@ export function CrosshairsPage() {
                 {text.discord}
               </a>
               <a
-                href={release?.url ?? RELEASES_URL}
+                href={release?.url ?? BUY_URL}
                 className="inline-flex items-center gap-2 rounded-xl border border-line px-4 py-2.5 text-sm font-bold text-fg transition hover:border-lime hover:text-lime"
               >
                 <Download className="size-4" aria-hidden />
