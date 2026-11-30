@@ -4,7 +4,20 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "redirects": [
-    { "source": "/discord", "destination": "https://discord.gg/EQbCAFVbD8", "permanent": false },
-    { "source": "/:path*", "destination": "https://vresolution.pages.dev/:path*", "permanent": true }
+    {
+      "source": "/discord",
+      "destination": "https://discord.gg/EQbCAFVbD8",
+      "permanent": false
+    },
+    {
+      "source": "/",
+      "destination": "https://vresolution.pages.dev/",
+      "permanent": true
+    },
+    {
+      "source": "/:path*",
+      "destination": "https://vresolution.pages.dev/:path*",
+      "permanent": true
+    }
   ]
 }
