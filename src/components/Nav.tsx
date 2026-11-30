@@ -1,15 +1,14 @@
-import { Download, Menu, X } from "lucide-react";
+import { Menu, ShoppingCart, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { LANGS } from "../copy";
 import { useLang } from "../lang";
-import { DISCORD_URL, REPO_URL, useRelease, RELEASES_URL } from "../release";
+import { BUY_URL, DISCORD_URL, REPO_URL } from "../release";
 import { DiscordIcon, GitHubIcon } from "./ui";
 
 /** Barra superior: se vuelve sólida al bajar. */
 export function Nav() {
   const { t, lang, setLang } = useLang();
-  const release = useRelease();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -27,6 +26,7 @@ export function Nav() {
     { href: `${home}#features`, label: t.nav.features },
     { href: "/miras", label: t.nav.crosshairs },
     { href: `${home}#trust`, label: t.nav.trust },
+    { href: `${home}#precio`, label: t.nav.price },
     { href: `${home}#faq`, label: t.nav.faq },
   ];
 
@@ -94,11 +94,11 @@ export function Nav() {
             <GitHubIcon />
           </a>
           <a
-            href={release?.url ?? RELEASES_URL}
+            href={BUY_URL}
             className="inline-flex items-center gap-2 rounded-xl bg-lime px-4 py-2 text-sm font-bold text-ink shadow-[0_0_24px_rgb(158_250_18/0.35)] transition hover:brightness-110"
           >
-            <Download className="size-4" aria-hidden />
-            {t.nav.download}
+            <ShoppingCart className="size-4" aria-hidden />
+            {t.nav.buy}
           </a>
           <button
             type="button"

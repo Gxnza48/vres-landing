@@ -43,8 +43,6 @@ export function Faq() {
               <Magnetic
                 as="a"
                 href={BUY_URL}
-                target="_blank"
-                rel="noreferrer"
                 strength={0.25}
                 radius={40}
                 style={{ display: "flex" }}
