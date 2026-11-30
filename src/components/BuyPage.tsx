@@ -26,7 +26,7 @@ const TEXT = {
       "Rol Customer en el Discord",
     ],
     alpha: "¿Ya usabas VRes antes de las licencias? No compres: tu licencia de alpha tester es gratis y se activa sola al actualizar.",
-    steps: ["Paga aquí abajo (tarjeta, PayPal y más)", "Copia tu key en esta misma página", "Pégala en VRes y listo"],
+    steps: ["Paga aquí abajo (tarjeta, Apple Pay o cripto)", "Copia tu key en esta misma página", "Pégala en VRes y listo"],
     secure: "Pago procesado por Whop. VRes nunca ve los datos de tu tarjeta.",
     loading: "Cargando el pago seguro…",
     doneTitle: "¡Listo! Esta es tu key",
@@ -39,6 +39,10 @@ const TEXT = {
     discord: "Conectar Discord",
     keep: "Guarda esta página o tu key: también está en tu cuenta de Whop. Si cambias de PC,",
     release: "libérala aquí",
+    saved: "Esta key quedó guardada en este navegador: si vuelves a esta página la vas a ver acá.",
+    another: "Comprar otra licencia",
+    already: "¿Ya compraste? Tu key también está en tu cuenta de Whop, en «Vres Lifetime».",
+    alreadyLink: "Ver mi compra en Whop",
   },
   en: {
     eyebrow: "Lifetime license",
@@ -54,7 +58,7 @@ const TEXT = {
       "Customer role on Discord",
     ],
     alpha: "Already used VRes before licenses? Don't buy: your alpha tester license is free and activates by itself when you update.",
-    steps: ["Pay below (card, PayPal and more)", "Copy your key right on this page", "Paste it in VRes and you're done"],
+    steps: ["Pay below (card, Apple Pay or crypto)", "Copy your key right on this page", "Paste it in VRes and you're done"],
     secure: "Payment processed by Whop. VRes never sees your card details.",
     loading: "Loading secure checkout…",
     doneTitle: "Done! Here's your key",
@@ -67,6 +71,10 @@ const TEXT = {
     discord: "Connect Discord",
     keep: "Save this page or your key: it's also in your Whop account. If you change PCs,",
     release: "release it here",
+    saved: "This key is saved in this browser: come back to this page and you'll see it here.",
+    another: "Buy another license",
+    already: "Already bought it? Your key is also in your Whop account, under «Vres Lifetime».",
+    alreadyLink: "See my purchase on Whop",
   },
   pt: {
     eyebrow: "Licença vitalícia",
@@ -82,7 +90,7 @@ const TEXT = {
       "Cargo Customer no Discord",
     ],
     alpha: "Já usava o VRes antes das licenças? Não compre: sua licença de alpha tester é grátis e se ativa sozinha ao atualizar.",
-    steps: ["Pague aqui embaixo (cartão, PayPal e mais)", "Copie sua key nesta mesma página", "Cole no VRes e pronto"],
+    steps: ["Pague aqui embaixo (cartão, Apple Pay ou cripto)", "Copie sua key nesta mesma página", "Cole no VRes e pronto"],
     secure: "Pagamento processado pelo Whop. O VRes nunca vê os dados do seu cartão.",
     loading: "Carregando o pagamento seguro…",
     doneTitle: "Pronto! Esta é sua key",
@@ -95,20 +103,60 @@ const TEXT = {
     discord: "Conectar Discord",
     keep: "Salve esta página ou sua key: ela também está na sua conta Whop. Se trocar de PC,",
     release: "libere aqui",
+    saved: "Esta key ficou salva neste navegador: se voltar a esta página, vai vê-la aqui.",
+    another: "Comprar outra licença",
+    already: "Já comprou? Sua key também está na sua conta Whop, em «Vres Lifetime».",
+    alreadyLink: "Ver minha compra no Whop",
   },
 } as const;
 
 type Purchase = { state: "idle" } | { state: "waiting"; payment: string; slow: boolean } | { state: "ready"; key: string; manage: string | null };
 
+const STORE_KEY = "vres.license";
+const STORE_PENDING = "vres.pendingPayment";
+const WHOP_PRODUCT_URL = "https://whop.com/vres-742c/vres-lifetime/";
+
+type Saved = { key: string; manage: string | null };
+
+function storeGet(name: string): string | null {
+  try {
+    return window.localStorage.getItem(name);
+  } catch {
+    return null;
+  }
+}
+function storeSet(name: string, value: string | null) {
+  try {
+    if (value === null) window.localStorage.removeItem(name);
+    else window.localStorage.setItem(name, value);
+  } catch {
+    // Sin almacenamiento (modo privado): la key igual se muestra en pantalla.
+  }
+}
+function savedLicense(): Saved | null {
+  try {
+    const value = JSON.parse(storeGet(STORE_KEY) ?? "null") as Saved | null;
+    return value && typeof value.key === "string" ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+/** El pago viene en la URL (vuelta de Whop) o quedó guardado si la página se cerró a mitad de camino. */
 function paymentFromUrl(): string | null {
   const params = new URLSearchParams(window.location.search);
   const payment = params.get("payment");
-  return payment && params.get("status") !== "failed" && params.get("status") !== "canceled" ? payment : null;
+  if (payment && params.get("status") !== "failed" && params.get("status") !== "canceled") return payment;
+  return storeGet(STORE_PENDING);
 }
 
 /** Busca la key del pago (Whop puede tardar unos segundos en crearla). */
-function usePurchase(payment: string | null): Purchase {
-  const [result, setResult] = useState<Purchase>(payment ? { state: "waiting", payment, slow: false } : { state: "idle" });
+function usePurchase(payment: string | null): [Purchase, (value: Purchase) => void] {
+  const [result, setResult] = useState<Purchase>(() => {
+    const saved = savedLicense();
+    if (saved && !payment) return { state: "ready", key: saved.key, manage: saved.manage };
+    return payment ? { state: "waiting", payment, slow: false } : { state: "idle" };
+  });
   useEffect(() => {
     if (!payment) return;
     setResult({ state: "waiting", payment, slow: false });
@@ -123,8 +171,16 @@ function usePurchase(payment: string | null): Purchase {
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ payment }),
         });
-        const data = (await response.json()) as { ok: boolean; ready?: boolean; key?: string; manage?: string | null };
+        const data = (await response.json()) as { ok: boolean; code?: string; ready?: boolean; key?: string; manage?: string | null };
+        if (!data.ok && (data.code === "not_found" || data.code === "bad_request")) {
+          // Pago que no es de VRes o no existe: se descarta y vuelve el checkout.
+          storeSet(STORE_PENDING, null);
+          if (!cancelled) setResult({ state: "idle" });
+          return;
+        }
         if (data.ok && data.ready && data.key) {
+          storeSet(STORE_KEY, JSON.stringify({ key: data.key, manage: data.manage ?? null }));
+          storeSet(STORE_PENDING, null);
           if (!cancelled) setResult({ state: "ready", key: data.key, manage: data.manage ?? null });
           return;
         }
@@ -141,10 +197,10 @@ function usePurchase(payment: string | null): Purchase {
       cancelled = true;
     };
   }, [payment]);
-  return result;
+  return [result, setResult];
 }
 
-function KeyPanel({ purchase, t }: { purchase: Purchase; t: (typeof TEXT)[keyof typeof TEXT] }) {
+function KeyPanel({ purchase, t, onAnother }: { purchase: Purchase; t: (typeof TEXT)[keyof typeof TEXT]; onAnother: () => void }) {
   const release = useRelease();
   const [copied, setCopied] = useState(false);
   if (purchase.state === "waiting") {
@@ -210,6 +266,10 @@ function KeyPanel({ purchase, t }: { purchase: Purchase; t: (typeof TEXT)[keyof 
         </a>
         .
       </p>
+      <p className="text-xs text-white/55">{t.saved}</p>
+      <button type="button" onClick={onAnother} className="self-start text-xs text-white/55 underline hover:text-lime">
+        {t.another}
+      </button>
     </div>
   );
 }
@@ -219,7 +279,7 @@ export function BuyPage() {
   const { lang } = useLang();
   const t = TEXT[lang];
   const [payment, setPayment] = useState<string | null>(paymentFromUrl);
-  const purchase = usePurchase(payment);
+  const [purchase, setPurchase] = usePurchase(payment);
   const elements = useMemo(() => loadWhop(), []);
   const returnUrl = `${window.location.origin}/comprar`;
 
@@ -265,7 +325,11 @@ export function BuyPage() {
                   plan={PLAN_ID}
                   returnUrl={returnUrl}
                   onComplete={(completion) => {
-                    if (completion.result === "payment") setPayment(completion.paymentId);
+                    if (completion.result === "payment") {
+                      // Se guarda antes de que Whop navegue: si la página se cierra, al volver sigue esperando la key.
+                      storeSet(STORE_PENDING, completion.paymentId);
+                      setPayment(completion.paymentId);
+                    }
                   }}
                   fallback={
                     <p className="flex items-center gap-3 py-16 text-white/70">
@@ -279,9 +343,22 @@ export function BuyPage() {
               <p className="mt-4 flex items-center gap-2 text-xs text-white/55">
                 <ShieldCheck className="size-4 text-lime" aria-hidden /> {t.secure}
               </p>
+              <p className="mt-2 text-xs text-white/55">
+                {t.already}{" "}
+                <a className="underline hover:text-lime" href={WHOP_PRODUCT_URL} target="_blank" rel="noreferrer">
+                  {t.alreadyLink}
+                </a>
+              </p>
             </>
           ) : (
-            <KeyPanel purchase={purchase} t={t} />
+            <KeyPanel
+              purchase={purchase}
+              t={t}
+              onAnother={() => {
+                setPayment(null);
+                setPurchase({ state: "idle" });
+              }}
+            />
           )}
         </div>
       </div>
