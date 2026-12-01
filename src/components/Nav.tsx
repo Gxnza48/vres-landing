@@ -22,6 +22,7 @@ export function Nav() {
   // Fuera de la portada (por ejemplo en /miras), los enlaces vuelven a ella.
   const home = window.location.pathname === "/" ? "" : "/";
   const links = [
+    { href: `${home}#tweaks`, label: "Tweaks" },
     { href: `${home}#potato`, label: t.nav.potato },
     { href: `${home}#features`, label: t.nav.features },
     { href: "/miras", label: t.nav.crosshairs },

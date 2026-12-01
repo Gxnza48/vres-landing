@@ -149,11 +149,11 @@ export function Hero() {
       <div className="pointer-events-none relative z-10 mx-auto flex min-h-[max(100svh,46rem)] max-w-7xl flex-col justify-end px-5 pt-48 pb-28 sm:px-8 sm:pb-32">
         <ScenePicker label={t.hero.scene} layout="row" className="pointer-events-auto mb-8 lg:hidden" />
         <a
-          href="#potato"
+          href="#tweaks"
           className="cut-sm pointer-events-auto mb-6 inline-flex items-center gap-2.5 self-start border border-lime/50 bg-black/70 py-2 pr-3 pl-2 text-xs font-semibold text-white backdrop-blur transition hover:border-lime hover:bg-lime/15 sm:text-sm"
         >
           <span className="bg-lime px-1.5 py-0.5 font-display text-[10px] font-black tracking-widest text-ink uppercase">
-            NVIDIA
+            v0.14
           </span>
           {t.hero.potatoPill}
           <ArrowRight className="size-4 text-lime" aria-hidden />

@@ -30,7 +30,7 @@ const es = {
     title2: "desbloqueado.",
     subtitle:
       "Colores que pegan, crosshair propio, resolución estirada y gráficos Potato para ROB RUN. Una app liviana para Windows, sin suscripciones y sin telemetría.",
-    potatoPill: "Nuevo: Potato en Fortnite y FiveM",
+    potatoPill: "Nuevo: pestaña Tweaks para más FPS",
     download: "Descargar para Windows",
     discord: "Unirme al Discord",
     meta: "Windows 10 y 11 · 64 bits · Pago único",
@@ -198,7 +198,7 @@ const en: Copy = {
     title2: "unlocked.",
     subtitle:
       "Colors that pop, your own crosshair, stretched resolution and Potato graphics for ROB RUN. One lightweight Windows app, with no subscriptions and no telemetry.",
-    potatoPill: "New: Potato in Fortnite and FiveM",
+    potatoPill: "New: Tweaks tab for more FPS",
     download: "Download for Windows",
     discord: "Join the Discord",
     meta: "Windows 10 and 11 · 64-bit · One-time payment",
@@ -364,7 +364,7 @@ const pt: Copy = {
     title2: "desbloqueado.",
     subtitle:
       "Cores que chamam atenção, crosshair próprio, resolução esticada e gráficos Potato para ROB RUN. Um app leve para Windows, sem assinaturas e sem telemetria.",
-    potatoPill: "Novo: Potato no Fortnite e no FiveM",
+    potatoPill: "Novo: aba Tweaks para mais FPS",
     download: "Baixar para Windows",
     discord: "Entrar no Discord",
     meta: "Windows 10 e 11 · 64 bits · Pagamento único",

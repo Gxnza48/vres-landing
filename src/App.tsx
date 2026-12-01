@@ -9,6 +9,7 @@ import { Nav } from "./components/Nav";
 import { Potato } from "./components/Potato";
 import { Pricing } from "./components/Pricing";
 import { Trust } from "./components/Trust";
+import { Tweaks } from "./components/Tweaks";
 import { LangProvider } from "./lang";
 import { SceneProvider } from "./scene-state";
 
@@ -47,6 +48,7 @@ export function App() {
       <Nav />
       <main>
         <Hero />
+        <Tweaks />
         <Potato />
         <Features />
         <CreatorPartners />
