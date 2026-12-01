@@ -162,12 +162,6 @@ const es = {
     download: "Descargar para Windows",
     discord: "Unirme al Discord",
   },
-  partner: {
-    badge: "Partner oficial",
-    name: "ROB RUN LATAM",
-    text: "Supervivencia en Latinoamérica: la comunidad de ROB RUN para partidas, clanes, clips, ayuda y los looks de VRes para el juego.",
-    cta: "Unirme al Discord",
-  },
   footer: {
     tagline: "Ajustes de pantalla para gaming. Un solo pago, para siempre.",
     releases: "Versiones",
@@ -336,12 +330,6 @@ const en: Copy = {
     download: "Download for Windows",
     discord: "Join the Discord",
   },
-  partner: {
-    badge: "Official partner",
-    name: "ROB RUN LATAM",
-    text: "Survival in Latin America: the ROB RUN community for matches, clans, clips, help and VRes looks for the game.",
-    cta: "Join the Discord",
-  },
   footer: {
     tagline: "Display tweaks for gaming. One payment, forever.",
     releases: "Releases",
@@ -507,12 +495,6 @@ const pt: Copy = {
     buy: "Comprar · 2 USD",
     download: "Baixar para Windows",
     discord: "Entrar no Discord",
-  },
-  partner: {
-    badge: "Parceiro oficial",
-    name: "ROB RUN LATAM",
-    text: "Sobrevivência na América Latina: a comunidade de ROB RUN para partidas, clãs, clipes, ajuda e looks do VRes para o jogo.",
-    cta: "Entrar no Discord",
   },
   footer: {
     tagline: "Ajustes de tela para games. Um único pagamento, para sempre.",

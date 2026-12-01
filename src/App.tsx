@@ -6,7 +6,6 @@ import { CreatorPartners } from "./components/CreatorPartners";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { Nav } from "./components/Nav";
-import { Partner } from "./components/Partner";
 import { Potato } from "./components/Potato";
 import { Pricing } from "./components/Pricing";
 import { Trust } from "./components/Trust";
@@ -51,7 +50,6 @@ export function App() {
         <Potato />
         <Features />
         <CreatorPartners />
-        <Partner />
         <Trust />
         <Pricing />
         <Faq />
