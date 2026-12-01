@@ -3,6 +3,7 @@ import { Checkout, CheckoutElement, WhopElements } from "@whop/elements-react";
 import { Check, Copy, Download, KeyRound, Loader2, ShieldCheck, Sparkles } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { type Creator, referral } from "../creators";
 import { useLang } from "../lang";
 import { BUY_URL, RELEASE_PC_URL, useRelease } from "../release";
 import { DiscordIcon } from "./ui";
@@ -43,6 +44,7 @@ const TEXT = {
     another: "Comprar otra licencia",
     already: "¿Ya compraste? Tu key también está en tu cuenta de Whop, en «Vres Lifetime».",
     alreadyLink: "Ver mi compra en Whop",
+    codeApplied: "Código {code} aplicado: pagas {price} en vez de 2 USD.",
   },
   en: {
     eyebrow: "Lifetime license",
@@ -75,6 +77,7 @@ const TEXT = {
     another: "Buy another license",
     already: "Already bought it? Your key is also in your Whop account, under «Vres Lifetime».",
     alreadyLink: "See my purchase on Whop",
+    codeApplied: "Code {code} applied: you pay {price} instead of 2 USD.",
   },
   pt: {
     eyebrow: "Licença vitalícia",
@@ -107,6 +110,7 @@ const TEXT = {
     another: "Comprar outra licença",
     already: "Já comprou? Sua key também está na sua conta Whop, em «Vres Lifetime».",
     alreadyLink: "Ver minha compra no Whop",
+    codeApplied: "Código {code} aplicado: você paga {price} em vez de 2 USD.",
   },
 } as const;
 
@@ -274,17 +278,18 @@ function KeyPanel({ purchase, t, onAnother }: { purchase: Purchase; t: (typeof T
   );
 }
 
-/** /comprar: precio, checkout de Whop dentro de la página y la key apenas se paga. */
-export function BuyPage() {
+/** /comprar: precio, checkout de Whop dentro de la página y la key apenas se paga. Con `creator`, va dentro de su página. */
+export function BuyPage({ creator: fromPage }: { creator?: Creator } = {}) {
   const { lang } = useLang();
   const t = TEXT[lang];
+  const creator = useMemo(() => fromPage ?? referral(), [fromPage]);
   const [payment, setPayment] = useState<string | null>(paymentFromUrl);
   const [purchase, setPurchase] = usePurchase(payment);
   const elements = useMemo(() => loadWhop(), []);
   const returnUrl = `${window.location.origin}/comprar`;
 
   return (
-    <section className="relative px-5 pt-28 pb-20 sm:px-8 sm:pt-36">
+    <section id="comprar" className={`relative scroll-mt-20 px-5 pb-20 sm:px-8 ${fromPage ? "pt-10" : "pt-28 sm:pt-36"}`}>
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_20%,#000,transparent_70%)]" />
       <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-14">
         <div className="flex flex-col gap-6">
@@ -294,9 +299,16 @@ export function BuyPage() {
           </p>
           <h1 className="font-display text-4xl leading-[0.95] font-black tracking-tight uppercase sm:text-6xl">{t.title}</h1>
           <p className="flex items-baseline gap-3">
-            <span className="font-display text-6xl font-black text-lime [text-shadow:0_0_40px_rgb(158_250_18/0.35)]">{t.price}</span>
+            <span className="font-display text-6xl font-black text-lime [text-shadow:0_0_40px_rgb(158_250_18/0.35)]">{creator ? creator.price : t.price}</span>
+            {creator && <span className="font-display text-2xl font-black text-white/40 line-through">{t.price}</span>}
             <span className="font-mono text-sm tracking-widest text-white/60 uppercase">{t.once}</span>
           </p>
+          {creator && (
+            <p className="flex items-center gap-3 border border-lime/50 bg-lime/[0.08] px-4 py-3 text-sm font-semibold text-white">
+              <Sparkles className="size-5 shrink-0 text-lime" aria-hidden />
+              {t.codeApplied.replace("{code}", creator.code).replace("{price}", creator.price)}
+            </p>
+          )}
           <ul className="flex flex-col gap-2.5">
             {t.includes.map((item) => (
               <li key={item} className="flex items-start gap-3 text-white/85">
@@ -324,6 +336,8 @@ export function BuyPage() {
                 <Checkout
                   plan={PLAN_ID}
                   returnUrl={returnUrl}
+                  promoCode={creator?.code}
+                  metadata={creator ? { creator: creator.slug } : undefined}
                   onComplete={(completion) => {
                     if (completion.result === "payment") {
                       // Se guarda antes de que Whop navegue: si la página se cierra, al volver sigue esperando la key.

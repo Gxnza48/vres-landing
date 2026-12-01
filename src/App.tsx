@@ -1,4 +1,5 @@
 import { BuyPage } from "./components/BuyPage";
+import { CreatorPage } from "./components/CreatorPage";
 import { CrosshairsPage } from "./components/CrosshairsPage";
 import { Faq } from "./components/Faq";
 import { Features } from "./components/Features";
@@ -9,6 +10,7 @@ import { Partner } from "./components/Partner";
 import { Potato } from "./components/Potato";
 import { Pricing } from "./components/Pricing";
 import { Trust } from "./components/Trust";
+import { creatorFromPath, rememberReferral } from "./creators";
 import { LangProvider } from "./lang";
 import { SceneProvider } from "./scene-state";
 
@@ -19,6 +21,19 @@ const isCrosshairs = () => window.location.pathname.replace(/\/+$/, "") === "/mi
 const isBuy = () => ["/comprar", "/buy"].includes(window.location.pathname.replace(/\/+$/, ""));
 
 export function App() {
+  rememberReferral();
+  const creator = creatorFromPath();
+  if (creator) {
+    return (
+      <LangProvider>
+        <Nav />
+        <main>
+          <CreatorPage creator={creator} />
+        </main>
+        <Footer />
+      </LangProvider>
+    );
+  }
   if (isBuy()) {
     return (
       <LangProvider>
