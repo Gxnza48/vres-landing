@@ -1,9 +1,9 @@
 import { loadWhop } from "@whop/elements";
 import { Checkout, CheckoutElement, WhopElements } from "@whop/elements-react";
-import { Check, Copy, Download, KeyRound, Loader2, ShieldCheck, Sparkles } from "lucide-react";
+import { BadgeCheck, Check, Copy, Download, KeyRound, Loader2, ShieldCheck, Sparkles, Ticket, X } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 
-import { type Creator, referral } from "../creators";
+import { type Creator, creatorByCode } from "../creators";
 import { useLang } from "../lang";
 import { BUY_URL, RELEASE_PC_URL, useRelease } from "../release";
 import { DiscordIcon } from "./ui";
@@ -45,6 +45,12 @@ const TEXT = {
     already: "¿Ya compraste? Tu key también está en tu cuenta de Whop, en «Vres Lifetime».",
     alreadyLink: "Ver mi compra en Whop",
     codeApplied: "Código {code} aplicado: pagas {price} en vez de 2 USD.",
+    codeLabel: "¿Tienes un código de creador?",
+    codePlaceholder: "Ej.: FAZER",
+    codeApply: "Aplicar",
+    codeInvalid: "Ese código no existe. Revisa que esté bien escrito.",
+    codeRemove: "Quitar código",
+    supporting: "Estás apoyando a {name}, partner oficial de VRes.",
   },
   en: {
     eyebrow: "Lifetime license",
@@ -78,6 +84,12 @@ const TEXT = {
     already: "Already bought it? Your key is also in your Whop account, under «Vres Lifetime».",
     alreadyLink: "See my purchase on Whop",
     codeApplied: "Code {code} applied: you pay {price} instead of 2 USD.",
+    codeLabel: "Got a creator code?",
+    codePlaceholder: "E.g. FAZER",
+    codeApply: "Apply",
+    codeInvalid: "That code doesn't exist. Check the spelling.",
+    codeRemove: "Remove code",
+    supporting: "You're supporting {name}, official VRes partner.",
   },
   pt: {
     eyebrow: "Licença vitalícia",
@@ -111,6 +123,12 @@ const TEXT = {
     already: "Já comprou? Sua key também está na sua conta Whop, em «Vres Lifetime».",
     alreadyLink: "Ver minha compra no Whop",
     codeApplied: "Código {code} aplicado: você paga {price} em vez de 2 USD.",
+    codeLabel: "Tem um código de criador?",
+    codePlaceholder: "Ex.: FAZER",
+    codeApply: "Aplicar",
+    codeInvalid: "Esse código não existe. Confira se está escrito certo.",
+    codeRemove: "Remover código",
+    supporting: "Você está apoiando {name}, parceiro oficial do VRes.",
   },
 } as const;
 
@@ -278,18 +296,80 @@ function KeyPanel({ purchase, t, onAnother }: { purchase: Purchase; t: (typeof T
   );
 }
 
-/** /comprar: precio, checkout de Whop dentro de la página y la key apenas se paga. Con `creator`, va dentro de su página. */
-export function BuyPage({ creator: fromPage }: { creator?: Creator } = {}) {
+/** Campo para el código de creador: valida contra los creadores partner y lo aplica. */
+function CreatorCode({ creator, onChange, t }: { creator: Creator | null; onChange: (c: Creator | null) => void; t: (typeof TEXT)[keyof typeof TEXT] }) {
+  const [value, setValue] = useState("");
+  const [invalid, setInvalid] = useState(false);
+  if (creator) {
+    return (
+      <div className="mb-4 flex items-center gap-3 border border-lime/60 bg-lime/[0.08] p-3">
+        <img src={creator.photo} alt="" className="size-11 shrink-0 border border-lime/60 object-cover" />
+        <div className="min-w-0 flex-1">
+          <p className="flex items-center gap-1.5 font-display text-sm font-black tracking-wider text-lime uppercase">
+            <BadgeCheck className="size-4" aria-hidden /> {creator.code}
+          </p>
+          <p className="text-xs text-white/75">{t.supporting.replace("{name}", creator.name)}</p>
+        </div>
+        <button type="button" onClick={() => onChange(null)} className="p-1 text-white/55 hover:text-white" aria-label={t.codeRemove} title={t.codeRemove}>
+          <X className="size-4" aria-hidden />
+        </button>
+      </div>
+    );
+  }
+  const apply = () => {
+    const found = creatorByCode(value);
+    setInvalid(!found);
+    if (found) onChange(found);
+  };
+  return (
+    <form
+      className="mb-4"
+      onSubmit={(event) => {
+        event.preventDefault();
+        apply();
+      }}
+    >
+      <label htmlFor="creator-code" className="flex items-center gap-2 text-xs font-semibold text-white/70">
+        <Ticket className="size-4 text-lime" aria-hidden /> {t.codeLabel}
+      </label>
+      <div className="mt-2 flex gap-2">
+        <input
+          id="creator-code"
+          value={value}
+          onChange={(event) => {
+            setValue(event.target.value);
+            setInvalid(false);
+          }}
+          placeholder={t.codePlaceholder}
+          autoComplete="off"
+          spellCheck={false}
+          className="min-w-0 flex-1 border border-line-strong bg-ink/70 px-3 py-2.5 font-mono text-sm tracking-widest text-white uppercase outline-none placeholder:normal-case placeholder:tracking-normal placeholder:text-white/35 focus:border-lime/70"
+        />
+        <button
+          type="submit"
+          disabled={!value.trim()}
+          className="cut-sm bg-lime px-4 font-display text-xs font-black tracking-wider text-ink uppercase disabled:opacity-40"
+        >
+          {t.codeApply}
+        </button>
+      </div>
+      {invalid && <p className="mt-2 text-xs text-red-400">{t.codeInvalid}</p>}
+    </form>
+  );
+}
+
+/** /comprar: precio, código de creador opcional, checkout de Whop dentro de la página y la key apenas se paga. */
+export function BuyPage() {
   const { lang } = useLang();
   const t = TEXT[lang];
-  const creator = useMemo(() => fromPage ?? referral(), [fromPage]);
+  const [creator, setCreator] = useState<Creator | null>(null);
   const [payment, setPayment] = useState<string | null>(paymentFromUrl);
   const [purchase, setPurchase] = usePurchase(payment);
   const elements = useMemo(() => loadWhop(), []);
   const returnUrl = `${window.location.origin}/comprar`;
 
   return (
-    <section id="comprar" className={`relative scroll-mt-20 px-5 pb-20 sm:px-8 ${fromPage ? "pt-10" : "pt-28 sm:pt-36"}`}>
+    <section className="relative px-5 pt-28 pb-20 sm:px-8 sm:pt-36">
       <div aria-hidden className="bg-grid pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_50%_20%,#000,transparent_70%)]" />
       <div className="relative mx-auto grid max-w-6xl gap-10 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-14">
         <div className="flex flex-col gap-6">
@@ -332,7 +412,8 @@ export function BuyPage({ creator: fromPage }: { creator?: Creator } = {}) {
         <div className="w-full min-w-0 border border-line-strong bg-panel/80 p-3 backdrop-blur sm:p-5">
           {purchase.state === "idle" ? (
             <>
-              <WhopElements elements={elements} locale={lang === "pt" ? "pt" : lang} appearance={{ theme: { appearance: "dark", accentColor: "lime" } }}>
+              <CreatorCode creator={creator} onChange={setCreator} t={t} />
+              <WhopElements key={creator?.slug ?? "none"} elements={elements} locale={lang === "pt" ? "pt" : lang} appearance={{ theme: { appearance: "dark", accentColor: "lime" } }}>
                 <Checkout
                   plan={PLAN_ID}
                   returnUrl={returnUrl}
